@@ -1,0 +1,105 @@
+```html
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Para ti 💖</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Comic+Neue:wght@700&display=swap');
+    body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+      font-family: 'Comic Neue', cursive, sans-serif;
+      overflow: hidden;
+      margin: 0;
+      color: #fff;
+      position: relative;
+    }
+    /* Fondo animado sutil */
+    body::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle at center, #ff00de55, transparent 70%);
+      animation: pulseBg 4s infinite alternate ease-in-out;
+      z-index: 0;
+      filter: blur(40px);
+    }
+    @keyframes pulseBg {
+      0% { transform: scale(1); opacity: 0.7; }
+      100% { transform: scale(1.2); opacity: 0.4; }
+    }.corazon {
+      color: #ff00de;
+      font-size: 8em;
+      animation: latido 1.5s ease-in-out infinite;
+      text-shadow: 0 0 20px #ff00de, 0 0 60px #00fff7, 0 0 40px #ff00de;
+      z-index: 1;
+    }
+    @keyframes latido {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.3); }
+    }.frase {
+      font-size: 2.8em;
+      margin: 24px 0;
+      opacity: 0;
+      position: absolute;
+      width: 90%;
+      max-width: 600px;
+      text-align: center;
+      font-weight: 900;
+      letter-spacing: 3px;
+      text-shadow:
+        0 0 7px #ff00de,
+        0 0 15px #00fff7,
+        0 0 30px #39ff14,
+        0 0 60px #fffb00;
+      transition: opacity 1s ease-in-out;
+      mix-blend-mode: screen;
+    }
+    /* Colores neón */.neon1 { color: #00fff7; }.neon2 { color: #ff00de; }.neon3 { color: #39ff14; }.neon4 { color: #fffb00; }.neon5 { color: #ff6ec7; }.neon6 { color: #00ffea; }
+
+    @media (max-width: 600px) {.corazon { font-size: 5em; }.frase { font-size: 1.6em; }
+    }
+  </style>
+</head>
+<body>
+  <div class="corazon">❤</div>
+
+  <div class="frase neon1" id="f1" style="top: calc(50% + 80px);">Amo tu cabello</div>
+  <div class="frase neon2" id="f2" style="top: calc(50% + 80px);">Amo tu sonrisa</div>
+  <div class="frase neon3" id="f3" style="top: calc(50% + 80px);">Amo tu cuerpo</div>
+  <div class="frase neon4" id="f4" style="top: calc(50% + 80px);">Amo tus ojos</div>
+  <div class="frase neon5" id="f5" style="top: calc(50% + 80px);">Amo tus labios</div>
+  <div class="frase neon6" id="f6" style="top: calc(50% + 80px);">Quiero estar contigo por mucho tiempo</div>
+
+  <script>
+    const frases = ["f1", "f2", "f3", "f4", "f5", "f6"];
+    let i = 0;
+
+    function mostrarFrase() {
+      if (i > 0) {
+        document.getElementById(frases[i - 1]).style.opacity = 0;
+      }
+      if (i < frases.length) {
+        const frase = document.getElementById(frases[i]);
+        frase.style.opacity = 1;
+        i++;
+        setTimeout(mostrarFrase, 2000);
+      } else {
+        i = 0;
+        setTimeout(mostrarFrase, 2000);
+      }
+    }
+
+    window.onload = mostrarFrase;
+  </script>
+</body>
+</html>
+```
